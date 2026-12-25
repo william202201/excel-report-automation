@@ -1,6 +1,12 @@
+**中文** | [English](README_EN.md)
+
 # Excel 报表自动化工具
 
 将 12 份格式不一的销售 Excel 合并为可追溯的报表，一条命令输出清洗明细、透视汇总、原生 Excel 图表和问题清单。
+
+[![CI](https://github.com/william202201/excel-report-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/william202201/excel-report-automation/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 这是使用**模拟数据**的个人作品集项目，适合展示 Python 自动化、数据清洗、业务报表和测试能力。项目创建于 2026-10；不代表企业生产项目或雇佣经历。
 
@@ -19,6 +25,8 @@ source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e .
 python -m excel_report demo
+# 安装后也可以直接使用控制台命令：
+# excel-report demo
 ```
 
 打开 `outputs/demo/dashboard.html` 查看结果，或打开 `outputs/demo/report.xlsx`。
@@ -68,20 +76,19 @@ python -m unittest discover -s tests -v
 
 基准计时涵盖读取、清洗、聚合及 XLSX/CSV/HTML/JSON 写出，排除 Python 启动、依赖导入和示例生成。记录 Python、平台、数据规模、每次耗时及中位数；不同电脑会变化。完整终端命令耗时会更长。
 
-
 ## 工程结构
 
 ```text
 excel_report/demo.py       固定随机种子的 12 文件样例
 excel_report/pipeline.py   表头识别、校验、去重、行数对账
 excel_report/report.py     分组汇总、Excel 图表、CSV、HTML
-excel_report/cli.py        命令行与重复基准
+excel_report/cli.py        命令行（python -m excel_report / excel-report）与重复基准
 examples/input/            可直接运行的原始样例
 examples/output/           已生成的结果，供 GitHub 下载查看
-tests/                    清洗、冲突、金额、输出和注入防护测试
+tests/                     14 项测试：清洗、冲突、金额、输出和注入防护
 docs/walkthrough.md        演示步骤与设计取舍
 ```
 
-GitHub Actions 在 Python 3.11/3.13 运行测试和完整演示，并上传报表产物。大数据量尚未做压力测试；读表采用流式读取，但有效明细和 DataFrame 仍在内存中。
+GitHub Actions 在 Python 3.11/3.13 运行全部 14 项测试和完整演示，并上传报表产物。大数据量尚未做压力测试；读表采用流式读取，但有效明细和 DataFrame 仍在内存中。
 
-MIT License.
+演示步骤与设计取舍见 [docs/walkthrough.md](docs/walkthrough.md)。MIT License.
